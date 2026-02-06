@@ -1,0 +1,29 @@
+import { HTMLAttributes, forwardRef } from 'react'
+import { cn } from '@/shared/lib/cn'
+
+interface BadgeProps extends HTMLAttributes<HTMLSpanElement> {
+  variant?: 'default' | 'eco' | 'info' | 'warning' | 'error' | 'success'
+}
+
+export const Badge = forwardRef<HTMLSpanElement, BadgeProps>(({ className, variant = 'default', ...props }, ref) => {
+  return (
+    <span
+      ref={ref}
+      className={cn(
+        'inline-flex items-center rounded-full px-3 py-1 text-xs font-medium',
+        {
+          'bg-slate-100 text-slate-700': variant === 'default',
+          'bg-eco-soft text-eco-leaf': variant === 'eco',
+          'bg-blue-100 text-blue-700': variant === 'info',
+          'bg-yellow-100 text-yellow-700': variant === 'warning',
+          'bg-red-100 text-red-700': variant === 'error',
+          'bg-green-100 text-green-700': variant === 'success',
+        },
+        className
+      )}
+      {...props}
+    />
+  )
+})
+
+Badge.displayName = 'Badge'
