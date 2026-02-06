@@ -59,13 +59,18 @@ export default function CreateItemPage() {
           for (let i = 0; i < images.length; i++) {
             const formData = new FormData()
             formData.append('file', images[i])
-            formData.append('is_primary', i === 0 ? 'true' : 'false')
 
-            await apiClient.post(`/offers/${offerData.id}/upload-photo`, formData, {
-              headers: {
-                'Content-Type': 'multipart/form-data',
-              },
-            })
+            // is_primary se envia como query parameter, no como form data
+            const isPrimary = i === 0
+            await apiClient.post(
+              `/offers/${offerData.id}/upload-photo?is_primary=${isPrimary}`,
+              formData,
+              {
+                headers: {
+                  'Content-Type': 'multipart/form-data',
+                },
+              }
+            )
           }
           setUploadProgress(null)
         } catch (err) {
